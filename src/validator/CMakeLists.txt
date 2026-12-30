@@ -16,3 +16,7 @@
 file(GLOB_RECURSE SRCS "*.cpp")
 list(SORT SRCS)
 add_library(FValidator ${SRCS})
+target_include_directories(FValidator PUBLIC
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_link_libraries(FValidator PUBLIC FModel FDModel)

@@ -15,25 +15,24 @@
 #
 project(FDIDLParser)
 
-find_package(BISON)
-find_package(FLEX)
+find_package(BISON REQUIRED)
+find_package(FLEX REQUIRED)
 
 BISON_TARGET(FDParser FDParser.y ${CMAKE_CURRENT_BINARY_DIR}/FDParser.cc)
-FLEX_TARGET(FDScanner FDScanner.l  ${CMAKE_CURRENT_BINARY_DIR}/FDScanner.cc)
+FLEX_TARGET(FDScanner FDScanner.l ${CMAKE_CURRENT_BINARY_DIR}/FDScanner.cc)
 ADD_FLEX_BISON_DEPENDENCY(FDScanner FDParser)
-
-include_directories(${CMAKE_CURRENT_BINARY_DIR})
-include_directories(${CMAKE_CURRENT_SOURCE_DIR})
-include_directories(../include)
 
 file(GLOB PARSER_SRCS "*.cpp")
 
-add_library(${PROJECT_NAME} 
-  ${BISON_FDParser_OUTPUTS}
-  ${FLEX_FDScanner_OUTPUTS}
-  ${PARSER_SRCS}
+add_library(${PROJECT_NAME}
+    ${BISON_FDParser_OUTPUTS}
+    ${FLEX_FDScanner_OUTPUTS}
+    ${PARSER_SRCS}
 )
-# add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-#   COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/*.y ${CMAKE_CURRENT_BINARY_DIR}
-#   COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/*.l ${CMAKE_CURRENT_BINARY_DIR}
-# )
+target_include_directories(${PROJECT_NAME} PUBLIC
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_BINARY_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(${PROJECT_NAME} PUBLIC FModel FDModel FValidator IDLParser)

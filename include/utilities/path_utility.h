@@ -16,6 +16,7 @@
 #ifndef PATH_UTILITY_H
 #define PATH_UTILITY_H
 
+#include "utilities/string_utility.h"
 #include <experimental/filesystem>
 #include <stdlib.h>
 namespace fs = std::experimental::filesystem;
@@ -43,6 +44,25 @@ public:
     {
         auto real_path = findAppRealPath(path);
         _currentAppPath = fs::canonical(std::move(real_path));
+    }
+
+    // Base directory containing the "plugin" folder used to resolve
+    // "platform:/plugin/..." imports. Explicit setting takes precedence over
+    // FRANCAIDL_PLUGIN_ROOT and the executable-relative layout.
+    void setPluginRoot(const fs::path &root)
+    {
+        _pluginRoot = root;
+    }
+
+    fs::path pluginRoot() const
+    {
+        if (!_pluginRoot.empty())
+            return _pluginRoot;
+        if (const char *env = getenv("FRANCAIDL_PLUGIN_ROOT"))
+            return fs::path(env);
+        if (!_currentAppPath.empty())
+            return absolute().parent_path().parent_path();
+        return fs::path();
     }
 
     fs::path findAppRealPath(fs::path path)
@@ -96,6 +116,7 @@ private:
     CurrentAppPath(const CurrentAppPath &) = delete;
     CurrentAppPath(CurrentAppPath &&) = delete;
     fs::path _currentAppPath;
+    fs::path _pluginRoot;
 };
 
 #endif

@@ -310,7 +310,10 @@ imports: "import" STRING
     auto filename = $2;
     if (filename.substr(0,9) == "platform:")
     {
-        filename = CurrentAppPath::getInstance().parent_path().parent_path().string() + filename.substr(9);
+        auto root = CurrentAppPath::getInstance().pluginRoot();
+        if (root.empty())
+            root = fs::current_path();
+        filename = root.string() + filename.substr(9);
     }
 
     auto currentFile = fs::system_complete(drv.file);

@@ -16,3 +16,10 @@
 file(GLOB_RECURSE SRCS "*.cpp")
 list(SORT SRCS)
 add_library(FModel ${SRCS})
+target_include_directories(FModel PUBLIC
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_link_libraries(FModel PUBLIC libfrancaidl_fmt Threads::Threads)
+if(NOT MSVC)
+    target_link_libraries(FModel PUBLIC stdc++fs)
+endif()

@@ -13,28 +13,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-CMAKE_MINIMUM_REQUIRED(VERSION 3.1)
-
-PROJECT(idl_test LANGUAGES CXX)
+project(idl_test LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
-
-include_directories(
-    ../include
-    idlFile)
 
 file(GLOB TEST_SRCS "*.cpp")
 list(SORT TEST_SRCS)
 
 add_executable(${PROJECT_NAME} ${TEST_SRCS})
-add_test(${PROJECT_NAME} COMMAND ${PROJECT_NAME})
-target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads GeneralServiceGenerator FDIDLParser IDLParser FValidator FDModel SomeipGenerator CapiGenerator FGenerator FModel fmt gtest stdc++fs)
-install(TARGETS ${PROJECT_NAME}
-	RUNTIME DESTINATION bin/idl-tools/test
-	LIBRARY DESTINATION lib
-	ARCHIVE DESTINATION lib
-)
-
-add_subdirectory(gen-test)
-
-install(DIRECTORY examples DESTINATION bin/idl-tools)
+add_test(NAME ${PROJECT_NAME} COMMAND ${PROJECT_NAME}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    FModel FDModel FValidator IDLParser FDIDLParser
+    GTest::gtest Threads::Threads stdc++fs)

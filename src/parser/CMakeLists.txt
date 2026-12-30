@@ -15,21 +15,24 @@
 #
 project(IDLParser)
 
-find_package(BISON)
-find_package(FLEX)
+find_package(BISON REQUIRED)
+find_package(FLEX REQUIRED)
 
 BISON_TARGET(FidlParser parser.y ${CMAKE_CURRENT_BINARY_DIR}/parser.cc)
-FLEX_TARGET(FidlScanner scanner.l  ${CMAKE_CURRENT_BINARY_DIR}/scanner.cc)
+FLEX_TARGET(FidlScanner scanner.l ${CMAKE_CURRENT_BINARY_DIR}/scanner.cc)
 ADD_FLEX_BISON_DEPENDENCY(FidlScanner FidlParser)
-
-include_directories(${CMAKE_CURRENT_BINARY_DIR})
-include_directories(${CMAKE_CURRENT_SOURCE_DIR})
-include_directories(../include)
 
 file(GLOB PARSER_SRCS "*.cpp")
 
-add_library(${PROJECT_NAME} 
-  ${BISON_FidlParser_OUTPUTS}
-  ${FLEX_FidlScanner_OUTPUTS}
-  ${PARSER_SRCS}
+add_library(${PROJECT_NAME}
+    ${BISON_FidlParser_OUTPUTS}
+    ${FLEX_FidlScanner_OUTPUTS}
+    ${PARSER_SRCS}
 )
+target_include_directories(${PROJECT_NAME} PUBLIC
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_BINARY_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(${PROJECT_NAME} PUBLIC FModel FValidator)
