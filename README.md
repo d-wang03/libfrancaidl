@@ -2,7 +2,11 @@
 
 A C++14 library providing the Franca IDL (`.fidl`) and Franca deployment (`.fdepl`) model, parser, and reference-resolution API. It parses IDL files into an in-memory model tree that can be consumed by code generators or other tools.
 
-This library was split from `FrancaIDL-generator-cpp`; the companion CLI repository is `francaidl-generator`.
+## Origin
+
+`libfrancaidl` is derived from the Franca IDL model, parser and reference-resolution components of [hanhai-modules/fidl-generator](https://gitee.com/hanhai-modules/fidl-generator) on Gitee, the Franca IDL (FIDL) generator published by Black Sesame Technologies (黑芝麻智能科技, `bstai` / Hanhai) under the Apache License, Version 2.0 (`Copyright (c) 2024 Black Sesame Technologies`).
+
+It has been reorganized into a standalone C++ library. The companion CLI repository is `francaidl-generator`; all original copyright and attribution notices from the upstream source files are retained verbatim.
 
 ## Features
 

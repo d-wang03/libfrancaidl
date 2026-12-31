@@ -1,10 +1,11 @@
 libfrancaidl
 ============
 
-This software is a derivative work of FrancaIDL-generator-cpp
-(https://github.com/d-wang03/FrancaIDL-generator-cpp), which was forked from
-hanhai-modules/fidl-generator (Gitee, Black Sesame Technologies) and is
-licensed under the Apache License, Version 2.0.
+This software is derived from the Franca IDL model, parser and reference-resolution
+components of hanhai-modules/fidl-generator
+(https://gitee.com/hanhai-modules/fidl-generator), published by Black Sesame
+Technologies (黑芝麻智能科技, bstai / Hanhai) on Gitee and licensed under the
+Apache License, Version 2.0.
 
 Copyright (c) 2024 Black Sesame Technologies.
 
@@ -12,8 +13,8 @@ All original copyright, patent, trademark and attribution notices contained in
 the copied source files are retained verbatim.
 
 Modifications (Apache License, Version 2.0, Section 4(b)):
-  * Split the original repository into a standalone C++ library providing the
-    Franca IDL / FDEPL model, parser and reference-resolution API.
+  * Extracted the Franca IDL / FDEPL model, parser and reference-resolution
+    components into a standalone C++ library.
   * Removed all code generators, generator tests, plugin deployment files and
     other non-library components.
   * Added CMake package installation/export, configurable plugin root
